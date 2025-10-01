@@ -1,15 +1,24 @@
 # Augment configuration
 .augment/
 
-# Node modules (if added later)
-node_modules/
+# Logs
+logs
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-package-lock.json
+
+# Node modules and dependencies
+node_modules/
+node_modules
+jspm_packages
+
+# Lock files (keep package-lock.json for md2googleslides compatibility)
+# package-lock.json  # Commented out - we need this for md2googleslides
 yarn.lock
 
-# Python (if added later)
+# Python (legacy - may not be needed)
 __pycache__/
 *.py[cod]
 *$py.class
@@ -22,7 +31,9 @@ ENV/
 # Build artifacts
 dist/
 build/
+build/Release
 *.egg-info/
+lib  # Compiled lib directory from md2googleslides
 
 # IDE and editor files
 .vscode/
@@ -37,17 +48,32 @@ build/
 .env.local
 .env.*.local
 
-# Logs
-logs/
-*.log
-
 # Temporary files
 tmp/
 temp/
 *.tmp
 
-# Generated presentation files (if applicable)
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage and testing
+lib-cov
+coverage
+.nyc_output
+
+# Build tools
+.grunt
+.lock-wscript
+
+# npm cache
+.npm
+.eslintcache
+.node_repl_history
+
+# Generated presentation files
 *.pptx
 *.pdf
 output/
-
