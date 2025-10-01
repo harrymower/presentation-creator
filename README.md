@@ -1,3 +1,7 @@
+# presentation-creator
+
+> **Note**: This is a fork of [googleworkspace/md2googleslides](https://github.com/googleworkspace/md2googleslides) v0.5.1, extended to support additional markdown formats while maintaining full backward compatibility.
+
 Generate Google Slides from markdown & HTML. Run from the command line or embed in another
 application.
 
@@ -6,6 +10,16 @@ This project was developed as an example of how to use the
 
 While it does not yet produce stunningly beautiful decks, you are encouraged to use
 this tool for quickly prototyping presentations.
+
+## About This Fork
+
+**presentation-creator** extends the original md2googleslides with:
+- Support for structured outline format (`## SLIDE X:` headers) - *Coming in Phase 2*
+- Enhanced speaker notes with timing indicators - *Coming in Phase 2*
+- Theme system for consistent visual styling - *Coming in Phase 2*
+- Full backward compatibility with original md2googleslides format
+
+For details about the fork, modifications, and upstream tracking, see [FORK_NOTES.md](FORK_NOTES.md).
 
 Contributions are welcome.
 

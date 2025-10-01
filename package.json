@@ -1,7 +1,7 @@
 {
-  "name": "md2gslides",
-  "version": "0.5.1",
-  "description": "Convert Markdown to Google Slides",
+  "name": "presentation-creator",
+  "version": "0.5.1-fork.1",
+  "description": "Convert Markdown to Google Slides - Fork of md2googleslides with enhanced outline format support",
   "main": "index.js",
   "files": [
     "index.js",
@@ -28,14 +28,17 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com//googlesamples/md2googleslides"
+    "url": "https://github.com/harrymower/presentation-creator"
   },
   "keywords": [
     "markdown",
     "google",
-    "slides"
+    "slides",
+    "presentation",
+    "outline",
+    "fork"
   ],
-  "author": "Steven Bazyl",
+  "author": "Harry Mower (fork) / Steven Bazyl (original)",
   "license": "Apache-2.0",
   "dependencies": {
     "argparse": "^2.0.0",
@@ -118,6 +121,7 @@
     "typescript": "4.3.4"
   },
   "bin": {
-    "md2gslides": "bin/md2gslides.js"
+    "md2gslides": "bin/md2gslides.js",
+    "presentation-creator": "bin/md2gslides.js"
   }
 }
