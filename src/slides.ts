@@ -73,6 +73,9 @@ export interface SlideDefinition {
   bodies: BodyDefinition[];
   tables: TableDefinition[];
   notes?: TextDefinition;
+  // New fields for outline format support
+  visualDescriptions?: string[]; // Visual descriptions from ### Visuals: section
+  speakerNotesTiming?: string; // Timing indicator from ### Speaker Notes (XX seconds):
 }
 
 export interface FontSize {

@@ -23,6 +23,7 @@ import {Context} from './env';
 import highlightSyntax from './syntax_highlight';
 import {parseStyleSheet, parseInlineStyle, updateStyleDefinition} from './css';
 import assert from 'assert';
+import {isOutlineFormat, extractOutlineSlides} from './outline_format';
 
 const debug = Debug('md2gslides');
 
@@ -71,13 +72,28 @@ function processMarkdownToken(token: Token, context: Context): void {
   }
 }
 
-function processTokens(tokens: Token[], context: Context): void {
+export function processTokens(tokens: Token[], context: Context): void {
   tokens.forEach((token, index) => {
     if (token.type === 'hr' && index === 0) {
       return; // Skip leading HR since no previous slide
     }
     processMarkdownToken(token, context);
   });
+}
+
+/**
+ * Sets the active rule set for token processing
+ * @param rules The rule set to use
+ */
+export function setRuleSet(rules: MarkdownRules): void {
+  ruleSet = rules;
+}
+
+/**
+ * Gets the full token rules for processing complete documents
+ */
+export function getFullTokenRules(): MarkdownRules {
+  return fullTokenRules;
 }
 
 function applyTokenStyle(
@@ -543,6 +559,8 @@ fullTokenRules['generated_image'] = (token, context) => {
  * Returns an array of objects where each item represents an individual
  * slide.
  *
+ * Automatically detects and handles both classic (---) and outline (## SLIDE X:) formats.
+ *
  * @param {string} markdown
  * @param {string} stylesheet
  * @returns {Promise.<Array>}
@@ -551,8 +569,17 @@ export default function extractSlides(
   markdown: string,
   stylesheet?: string
 ): SlideDefinition[] {
-  const tokens = parseMarkdown(markdown);
   const css = parseStyleSheet(stylesheet);
+
+  // Auto-detect format
+  if (isOutlineFormat(markdown)) {
+    debug('Detected outline format, using outline parser');
+    return extractOutlineSlides(markdown, css);
+  }
+
+  // Use classic format parser
+  debug('Using classic format parser');
+  const tokens = parseMarkdown(markdown);
   const context = new Context(css);
   ruleSet = fullTokenRules; // TODO - Make not global
   processTokens(tokens, context);

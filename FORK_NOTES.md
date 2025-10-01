@@ -21,34 +21,39 @@ Rather than building from scratch, forking md2googleslides allows us to:
 - **License**: Apache 2.0 (compatible with our modifications)
 - **Upstream Remote**: Configured as `upstream` in git
 
-## Planned Modifications
+## Completed Modifications
 
-### Phase 1: Foundation (Current)
+### Milestone 1.1: Foundation ✅
 - ✅ Fork repository and set up development environment
 - ✅ Configure upstream remote for tracking
 - ✅ Verify existing functionality works
-- ⏳ Update package.json metadata
-- ⏳ Create feature branch for custom format
+- ✅ Update package.json metadata
+- ✅ Create feature branch for custom format
 
-### Phase 2: Parser Modifications
-- Add support for `## SLIDE X:` format detection
-- Implement section parsers:
-  - `**Title:**` extraction
-  - `### Main Points:` with bullet lists
-  - `### Visuals:` descriptions (stored as metadata)
-  - `### Speaker Notes:` with timing indicators
-- Maintain backward compatibility with `---` delimiter format
-- Add `--format` CLI option to switch between formats
+### Milestone 1.2: Parser Modifications for Outline Format Support ✅
+- ✅ Add support for `## SLIDE X:` format detection
+- ✅ Implement section parsers:
+  - ✅ `**Title:**` extraction
+  - ✅ `### Main Points:` with bullet lists (including nested bullets)
+  - ✅ `### Visuals:` descriptions (stored as metadata)
+  - ✅ `### Speaker Notes:` with timing indicators
+- ✅ Maintain 100% backward compatibility with `---` delimiter format
+- ✅ Auto-detect format based on content patterns
+- ✅ Comprehensive unit tests (24 new tests, all passing)
+- ✅ All existing tests still passing (64 tests)
 
-### Phase 3: Enhanced Features
+## Planned Modifications
+
+### Phase 2: Enhanced Features (Next)
+- Add `--format` CLI option to manually override format detection
 - Theme system for consistent visual styling
-- Enhanced speaker notes with timing support
-- Visual descriptions as slide metadata
+- Enhanced slide rendering for outline format
 - Better progress indicators and error messages
 
 ## Differences from Upstream
 
 ### Current Differences
+
 1. **Documentation**:
    - Added FORK_NOTES.md (this file)
    - Updated README.md with fork information
@@ -56,25 +61,83 @@ Rather than building from scratch, forking md2googleslides allows us to:
 
 2. **Repository Metadata**:
    - Repository name: `presentation-creator` (vs `md2googleslides`)
-   - Package name: Will be updated to `presentation-creator`
+   - Package name: Updated to `presentation-creator`
    - Author: Harry Mower
 
-### Planned Differences
-1. **Parser** (`src/parser/`):
-   - New outline format parser alongside existing parser
-   - Format detection and switching logic
-   - Enhanced section extraction
+3. **Parser** (`src/parser/`):
+   - **NEW FILE**: `src/parser/outline_format.ts` - Complete outline format parser
+   - **MODIFIED**: `src/parser/extract_slides.ts` - Added format detection and routing
+   - **MODIFIED**: `src/slides.ts` - Extended SlideDefinition interface with:
+     - `visualDescriptions?: string[]` - Visual descriptions from ### Visuals: section
+     - `speakerNotesTiming?: string` - Timing indicator from ### Speaker Notes (XX seconds):
 
-2. **CLI** (`bin/md2gslides.js`):
-   - New `--format` option
+4. **Tests** (`test/`):
+   - **NEW FILE**: `test/outline_format.spec.ts` - 24 comprehensive tests for outline format
+   - **NEW FILE**: `test/fixtures/outline_format_simple.md` - Test fixture for outline format
+   - All existing tests still passing (100% backward compatibility)
+
+### Technical Implementation Details
+
+#### Outline Format Specification
+
+The outline format uses the following structure:
+
+```markdown
+## SLIDE 1: Title Slide
+**Title:** The Slide Title
+
+### Main Points:
+- First main point
+  - Nested sub-point
+- Second main point
+
+### Visuals:
+- Visual description one
+- Visual description two
+
+### Speaker Notes (45 seconds):
+Speaker notes content here.
+```
+
+#### Parser Architecture
+
+1. **Format Detection** (`isOutlineFormat`):
+   - Scans for `## SLIDE \d+:` or `## SLIDE \d+ -` patterns
+   - Returns boolean indicating format type
+   - Used by main `extractSlides` function to route to appropriate parser
+
+2. **Slide Extraction** (`splitIntoSlides`):
+   - Uses regex to find all slide boundaries
+   - Extracts content between slide headers
+   - Handles non-sequential slide numbers
+   - Preserves document order
+
+3. **Section Parsing** (`parseSlideSections`):
+   - Extracts `**Title:**` field
+   - Parses `### Main Points:` section with nested bullets
+   - Extracts `### Visuals:` descriptions as metadata
+   - Parses `### Speaker Notes:` with optional timing indicators
+
+4. **Conversion** (`convertToSlideDefinition`):
+   - Converts outline format to internal SlideDefinition structure
+   - Reuses existing token processing infrastructure
+   - Maintains compatibility with slide generator
+
+#### Backward Compatibility
+
+- All existing `---` delimiter format tests pass (64 tests)
+- Format auto-detection ensures no breaking changes
+- Classic format processing unchanged
+- New fields are optional and don't affect existing functionality
+
+### Planned Differences
+
+1. **CLI** (`bin/md2gslides.js`):
+   - New `--format` option for manual format override
    - New `--theme` option
    - Enhanced progress indicators
 
-3. **Data Models** (`src/slide_generator.ts`):
-   - Extended slide models for new sections
-   - Visual description metadata
-
-4. **Theme System** (new):
+2. **Theme System** (new):
    - Theme configuration files
    - Theme application logic
 

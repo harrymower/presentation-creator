@@ -24,6 +24,7 @@
 
 Dealing with problems at that scale was considered kind of niche for the better part of my career, that's why I worked mostly at the largest companies. But now with AI agents and AI-driven development systems, the problems of scale will be more mainstream. Today I want to talk to you about some of the challenges you are either already facing or will soon face as your developers don't just 10X their output but 1000X their output."
 
+![alt text](slide1.png)
 
 ## SLIDE 2: The Future is Already Here
 **Title:** My Current Development Setup
